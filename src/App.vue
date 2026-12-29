@@ -47,6 +47,14 @@ const skillGroups = [
   { name: 'Custom builds', items: 'Theme development / Plugin development / Integrations' },
 ]
 
+const experience = [
+  { company: 'Bridge Global', years: '2021–2026', url: 'https://www.bridge-global.com' },
+  { company: 'ChargeMOD', years: '2021', url: 'https://chargemod.com/' },
+  { company: 'Ellar Graphics', years: '2018–2021' },
+  { company: 'BTC LLC (Broadcom)', years: '2016–2018', url: 'https://www.broadcomuae.com/' },
+  { company: 'Ellar Graphics', years: '2015–2016' },
+]
+
 function closeMenu() { menuOpen.value = false }
 function onKeydown(event) { if (event.key === 'Escape') closeMenu() }
 onMounted(async () => {
@@ -118,7 +126,33 @@ async function submitForm() {
         <div class="container hero-status"><span class="status-copy">BASED ON EXPERIENCE, BUILT FOR WHAT'S NEXT</span><div class="toolkit-carousel" aria-label="Tools I work with"><div :key="toolkitIndex" class="toolkit-items"><div v-for="tool in visibleToolkits" :key="tool.name" class="toolkit-item"><img :src="tool.image" alt="" width="96" height="96" /><span>{{ tool.name }}</span></div></div></div><span class="status-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
       </section>
 
-      <section id="about" class="about-section section-space" aria-labelledby="about-title"><div class="container about-layout"><div class="section-intro"><span class="section-path">~/about</span><h2 id="about-title">Building for the web<br /><em>for over a decade.</em></h2></div><div class="about-text"><p>I’m Nithin, a full-stack web developer with 10+ years of experience across product interfaces, content platforms, and online stores.</p><p>My work spans modern JavaScript applications and the WordPress ecosystem. I enjoy the parts of a project where good engineering and clear design meet.</p><a class="inline-link" href="mailto:nithin.sivan.1990@gmail.com">Let's build something together <span aria-hidden="true">↗</span></a><div class="profile-links"><a href="https://www.fiverr.com/s/YLeb54l" target="_blank" rel="noopener noreferrer">Fiverr <span aria-hidden="true">↗</span></a><a href="https://www.upwork.com/freelancers/nithinn10" target="_blank" rel="noopener noreferrer">Upwork <span aria-hidden="true">↗</span></a></div></div></div></section>
+      <section id="about" class="about-section section-space" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about-layout">
+            <div class="section-intro"><span class="section-path">~/about</span><h2 id="about-title">Building for the web<br /><em>for over a decade.</em></h2></div>
+            <div class="about-text">
+              <p>I’m Nithin, a full-stack web developer with 10+ years of experience across product interfaces, content platforms, and online stores.</p>
+              <p>My work spans modern JavaScript applications and the WordPress ecosystem. I enjoy the parts of a project where good engineering and clear design meet.</p>
+              <a class="inline-link" href="mailto:nithin.sivan.1990@gmail.com">Let's build something together <span aria-hidden="true">↗</span></a>
+              <div class="profile-links">
+                <a class="cv-link" href="/Nithin-NS-CV.pdf" download="Nithin-NS-CV.pdf" type="application/pdf">Download CV <span aria-hidden="true">↓</span></a>
+                <a href="https://www.fiverr.com/s/YLeb54l" target="_blank" rel="noopener noreferrer">Fiverr <span aria-hidden="true">↗</span></a>
+                <a href="https://www.upwork.com/freelancers/nithinn10" target="_blank" rel="noopener noreferrer">Upwork <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+          <div class="experience-block" aria-labelledby="experience-title">
+            <div class="experience-intro"><span class="section-path">~/experience</span><h3 id="experience-title">Professional<br />experience<span class="accent-mark">.</span></h3></div>
+            <ul class="experience-list">
+              <li v-for="job in experience" :key="`${job.company}-${job.years}`" class="experience-row">
+                <a v-if="job.url" :href="job.url" target="_blank" rel="noopener noreferrer">{{ job.company }} <span aria-hidden="true">↗</span></a>
+                <span v-else class="experience-company">{{ job.company }}</span>
+                <span class="experience-years">{{ job.years }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <section id="work" class="work-section section-space" aria-labelledby="work-title"><div class="container"><div class="section-heading"><div><span class="section-path">~/selected work</span><h2 id="work-title">Selected work<span class="accent-mark">.</span></h2></div><p>Real projects, real websites. A selection of the work I’ve helped bring to life.</p></div><div class="project-grid"><article v-for="(project, index) in projects" :key="project.title" class="project-card"><a class="project-preview" :href="project.url" target="_blank" rel="noopener noreferrer" :aria-label="`Visit ${project.title} website (opens in a new tab)`"><div class="preview-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>preview / {{ project.title.toLowerCase() }}</span><span aria-hidden="true">↗</span></div><img :src="project.image" :alt="project.alt" width="1200" height="900" loading="lazy" decoding="async" /><span class="project-visit" aria-hidden="true">↗</span></a><div class="project-info"><div class="project-heading"><div><span class="project-index">{{ String(index + 1).padStart(2, '0') }} / {{ project.type }}</span><h3>{{ project.title }}</h3></div><a :href="project.url" target="_blank" rel="noopener noreferrer" :aria-label="`Visit ${project.title} website (opens in a new tab)`" class="project-arrow">↗</a></div><p>{{ project.description }}</p><div class="project-contribution">{{ project.contribution }}</div></div></article></div></div></section>
 
