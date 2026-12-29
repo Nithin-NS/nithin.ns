@@ -1,0 +1,37 @@
+{
+  "desktop": {
+    "title": "Nithin.N.S — Full-Stack Web Developer",
+    "viewportWidth": 1440,
+    "documentWidth": 1440,
+    "font": "\"JetBrains Mono Variable\", Consolas, monospace",
+    "displayFontLoaded": true,
+    "heroVisible": true,
+    "projectCount": 5,
+    "brokenImages": [],
+    "pageErrors": []
+  },
+  "tablet": {
+    "title": "Nithin.N.S — Full-Stack Web Developer",
+    "viewportWidth": 820,
+    "documentWidth": 820,
+    "font": "\"JetBrains Mono Variable\", Consolas, monospace",
+    "displayFontLoaded": true,
+    "heroVisible": true,
+    "projectCount": 5,
+    "brokenImages": [],
+    "pageErrors": []
+  },
+  "mobile": {
+    "title": "Nithin.N.S — Full-Stack Web Developer",
+    "viewportWidth": 393,
+    "documentWidth": 393,
+    "font": "\"JetBrains Mono Variable\", Consolas, monospace",
+    "displayFontLoaded": true,
+    "heroVisible": true,
+    "projectCount": 5,
+    "brokenImages": [],
+    "pageErrors": [],
+    "mobileMenuOpened": true,
+    "mobileMenuClosed": true
+  }
+}
