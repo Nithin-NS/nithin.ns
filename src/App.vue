@@ -75,8 +75,10 @@ async function submitForm() {
     const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form.value) })
     const data = await response.json().catch(() => { throw new Error('The contact service is unavailable in this preview. Please email me directly.') })
     if (!response.ok || !data.ok) throw new Error(data.error || 'The message could not be sent.')
-    formState.value = 'success'
-    formMessage.value = 'Thanks — your message has been sent. I’ll get back to you soon.'
+    formState.value = data.receiptSent === false ? 'warning' : 'success'
+    formMessage.value = data.receiptSent === false
+      ? 'Your message reached my inbox. I could not send a confirmation email, but you do not need to resend your message.'
+      : 'Thanks — your message has been sent. A confirmation email is on its way.'
     form.value = { name: '', email: '', projectType: '', message: '', website: '' }
   } catch (error) {
     formState.value = 'error'

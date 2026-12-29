@@ -194,6 +194,8 @@
   "menuOpen": true,
   "escapeClosesMenu": true,
   "formError": "Please try again later. Email me directly ↗",
-  "formSuccess": "Thanks — your message has been sent. I’ll get back to you soon. ",
-  "formCleared": true
+  "formSuccess": "Thanks — your message has been sent. A confirmation email is on its way. ",
+  "formCleared": true,
+  "formReceiptWarning": "Your message reached my inbox. I could not send a confirmation email, but you do not need to resend your message. ",
+  "formClearedAfterReceiptFailure": true
 }

@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer'
+import { adminEmail, clientEmail } from './emailTemplates.js'
 
 const recipient = 'nithin.sivan.1990@gmail.com'
 const projectTypes = new Set([
@@ -19,6 +20,46 @@ const json = (data, status = 200) => Response.json(data, {
 
 function clean(value, max) {
   return typeof value === 'string' ? value.trim().slice(0, max) : ''
+}
+
+async function deliver({ to, replyTo, subject, text, html }, { useGmail, gmailUser, gmailAppPassword, apiKey, from }) {
+  if (useGmail) {
+    smtpTransporter ??= nodemailer.createTransport({
+      host: 'smtp.gmail.com',
+      port: 465,
+      secure: true,
+      auth: { user: gmailUser, pass: gmailAppPassword },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
+    })
+    await smtpTransporter.sendMail({
+      from: `Nithin.N.S <${gmailUser}>`,
+      to,
+      replyTo,
+      subject,
+      text,
+      html,
+    })
+    return
+  }
+
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      reply_to: replyTo,
+      subject,
+      text,
+      html,
+    }),
+  })
+  if (!response.ok) throw new Error(`Email provider returned ${response.status}`)
 }
 
 export async function POST(request) {
@@ -61,53 +102,21 @@ export async function POST(request) {
     return json({ error: 'Contact form email is not configured yet. Please email me directly.' }, 503)
   }
 
-  const subject = `Portfolio enquiry: ${projectType} — ${name.replace(/[\r\n]/g, ' ')}`
-  const text = `Name: ${name}\nEmail: ${email}\nProject type: ${projectType}\n\n${message}`
+  const delivery = { useGmail, gmailUser, gmailAppPassword, apiKey, from }
+  const admin = adminEmail({ name, email, projectType, message })
+  const client = clientEmail({ name, projectType })
+  try {
+    await deliver({ ...admin, to: recipient, replyTo: email }, delivery)
+  } catch (error) {
+    console.error('Admin enquiry delivery failed:', error)
+    return json({ error: 'Your message could not be sent. Please email me directly.' }, 502)
+  }
 
   try {
-    if (useGmail) {
-      smtpTransporter ??= nodemailer.createTransport({
-        host: 'smtp.gmail.com',
-        port: 465,
-        secure: true,
-        auth: { user: gmailUser, pass: gmailAppPassword },
-        connectionTimeout: 10000,
-        greetingTimeout: 10000,
-        socketTimeout: 15000,
-      })
-      await smtpTransporter.sendMail({
-        from: `Nithin portfolio <${gmailUser}>`,
-        to: recipient,
-        replyTo: email,
-        subject,
-        text,
-      })
-      return json({ ok: true })
-    }
-
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from,
-        to: [recipient],
-        reply_to: email,
-        subject,
-        text,
-      }),
-    })
-
-    if (!response.ok) {
-      console.error('Email provider rejected contact form:', response.status)
-      return json({ error: 'Your message could not be sent. Please email me directly.' }, 502)
-    }
-
-    return json({ ok: true })
+    await deliver({ ...client, to: email, replyTo: recipient }, delivery)
+    return json({ ok: true, receiptSent: true })
   } catch (error) {
-    console.error('Contact form delivery failed:', error)
-    return json({ error: 'Your message could not be sent. Please email me directly.' }, 502)
+    console.error('Client thank-you delivery failed:', error)
+    return json({ ok: true, receiptSent: false })
   }
 }

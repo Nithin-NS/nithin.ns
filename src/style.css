@@ -194,6 +194,7 @@ h2 em { color: var(--cyan); font-style: normal; }
 .form-bottom > span { color: var(--soft); font: 500 10px/1.4 var(--mono); letter-spacing: .05em; }
 .form-feedback { margin-top: 18px; font-size: 13px; line-height: 1.5; }
 .form-feedback.success { color: var(--cyan); }.form-feedback.error { color: #ffbfb7; }
+.form-feedback.warning { color: #ffd3a1; }
 .form-feedback a { display: block; margin-top: 5px; color: var(--cyan); text-decoration: underline; }
 .site-footer { background: #080e17; }
 .footer-inner { min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); }

@@ -1,6 +1,6 @@
 # Nithin.N.S — Portfolio
 
-Vue 3, Tailwind CSS 4, and Vite portfolio prepared for Vercel. The contact form sends enquiries to `nithin.sivan.1990@gmail.com` through either Resend's HTTP API or Gmail SMTP. The recipient address stays fixed in the server function.
+Vue 3, Tailwind CSS 4, and Vite portfolio prepared for Vercel. The contact form sends enquiries to `nithin.sivan.1990@gmail.com` and a thank-you email to the visitor through either Resend's HTTP API or Gmail SMTP. Both messages use matching, dark-themed HTML templates with plain-text fallbacks. The admin recipient address stays fixed in the server function.
 
 ## Run locally
 
@@ -34,7 +34,7 @@ Use this if you want to send from your existing Gmail address without a separate
 
 4. Redeploy and send a test enquiry through the production site. Store the App Password only in Vercel, never in frontend code or a committed `.env` file.
 
-The function awaits Gmail's SMTP send before reporting success. Vercel supports outgoing SMTP, but [Vercel recommends an HTTP email API](https://vercel.com/kb/guide/sending-emails-from-an-application-on-vercel) for better reliability in Functions. [Google's App Password guide](https://support.google.com/mail/answer/185833) explains account requirements.
+The function sends the admin notification first, then the visitor confirmation. Each enquiry uses two outgoing emails from the configured Gmail account. If the admin email succeeds but the visitor confirmation fails, the form says the enquiry arrived and shows a confirmation warning, so the visitor does not need to submit again. Vercel supports outgoing SMTP, but [Vercel recommends an HTTP email API](https://vercel.com/kb/guide/sending-emails-from-an-application-on-vercel) for better reliability in Functions. [Google's App Password guide](https://support.google.com/mail/answer/185833) explains account requirements.
 
 ## Email option B: Resend HTTP API
 
@@ -44,7 +44,7 @@ Use this if you have a domain that can be verified for sending.
 2. Add `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` to Vercel Production environment variables. Example sender: `Portfolio <hello@yourdomain.com>`.
 3. Remove `EMAIL_PROVIDER=gmail` if it is set. Redeploy and send a test enquiry.
 
-The visitor's address is set as the reply-to address with either provider. If sending fails, the form shows a direct email link. [Resend's free tier](https://resend.com/pricing) currently offers 3,000 emails per month with a 100-per-day limit; Vercel provides the Function, while the email provider handles delivery.
+The admin email uses the visitor's address as its reply-to address. The visitor email uses your address as its reply-to address. If sending fails, the form shows a direct email link. Each enquiry uses two outgoing emails; Vercel provides the Function, while the email provider handles delivery.
 
 ## Assets and build
 
