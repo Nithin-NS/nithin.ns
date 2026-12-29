@@ -48,11 +48,11 @@ const skillGroups = [
 ]
 
 const experience = [
-  { company: 'Bridge Global', years: '2021–2026', url: 'https://www.bridge-global.com' },
-  { company: 'ChargeMOD', years: '2021', url: 'https://chargemod.com/' },
-  { company: 'Ellar Graphics', years: '2018–2021' },
-  { company: 'BTC LLC (Broadcom)', years: '2016–2018', url: 'https://www.broadcomuae.com/' },
-  { company: 'Ellar Graphics', years: '2015–2016' },
+  { role: 'Senior Software Programmer', company: 'Bridge Global', years: '2021–2026', url: 'https://www.bridge-global.com' },
+  { role: 'Laravel Developer', company: 'ChargeMOD', years: '2021', url: 'https://chargemod.com/' },
+  { role: 'Graphic Web Designer', company: 'Ellar Graphics', years: '2018–2021' },
+  { role: 'PHP Developer', company: 'BTC LLC (Broadcom)', years: '2016–2018', url: 'https://www.broadcomuae.com/' },
+  { role: 'Graphic Web Designer', company: 'Ellar Graphics', years: '2015–2016' },
 ]
 
 function closeMenu() { menuOpen.value = false }
@@ -141,16 +141,25 @@ async function submitForm() {
               </div>
             </div>
           </div>
-          <div class="experience-block" aria-labelledby="experience-title">
-            <div class="experience-intro"><span class="section-path">~/experience</span><h3 id="experience-title">Professional<br />experience<span class="accent-mark">.</span></h3></div>
-            <ul class="experience-list">
-              <li v-for="job in experience" :key="`${job.company}-${job.years}`" class="experience-row">
-                <a v-if="job.url" :href="job.url" target="_blank" rel="noopener noreferrer">{{ job.company }} <span aria-hidden="true">↗</span></a>
-                <span v-else class="experience-company">{{ job.company }}</span>
-                <span class="experience-years">{{ job.years }}</span>
-              </li>
-            </ul>
-          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="experience-section section-space" aria-labelledby="experience-title">
+        <div class="container stack-layout experience-layout">
+          <div class="experience-copy"><span class="section-path">~/experience</span><h2 id="experience-title">Professional<br /><em>experience.</em></h2></div>
+          <ol class="experience-list stack-list">
+            <li v-for="(job, index) in experience" :key="`${job.company}-${job.years}`" class="experience-row stack-row">
+              <span class="stack-number" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
+              <div class="experience-details">
+                <h3>{{ job.role }}</h3>
+                <div class="experience-meta">
+                  <a v-if="job.url" :href="job.url" target="_blank" rel="noopener noreferrer">{{ job.company }} <span aria-hidden="true">↗</span></a>
+                  <span v-else>{{ job.company }}</span>
+                  <span class="experience-years">{{ job.years }}</span>
+                </div>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
 

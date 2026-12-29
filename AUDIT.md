@@ -1,29 +1,49 @@
-# Portfolio audit
+# Impeccable UI audit — portfolio
 
-This is a manual technical audit using the Impeccable skill's five dimensions. Its launcher could not load the context engine in this workspace, so the checks below use the skill's audit checklist, source inspection, browser captures, and interaction tests directly.
+This report follows the Impeccable web audit checklist after the About alignment, experience layout, and CV updates. The Impeccable launcher could not initialize its engine cache in this workspace, so the audit used its five-dimension rubric with source inspection, a production build, and browser checks in Brave. The bundled implementation detector and audit-storage command could not run.
+
+## Audit health score
 
 | Dimension | Score | Evidence |
 | --- | ---: | --- |
-| Accessibility | 4/4 | Semantic headings and landmarks, skip link, labeled form controls, descriptive image text, keyboard menu close, visible focus, and a reduced-motion state. Muted text on the page background measures 9.52:1; softer panel text measures 5.58:1. |
-| Performance | 4/4 | Five project previews, the portrait, and toolkit logos are WebP. The production build emits 22.7 KB CSS, 86.3 KB JavaScript, and two local WOFF2 fonts before compression. Project previews load lazily, image dimensions are declared, and the pixel effect pauses when off screen. |
-| Theming | 3/4 | Shared dark palette and type tokens; a few section-specific colors remain in the stylesheet. |
-| Responsive design | 4/4 | Browser checks at 320, 393, 820, and 1440 px found no horizontal overflow. Mobile menu opens and closes with Escape. |
-| Implementation integrity | 4/4 | Project imagery, links, and contribution descriptions are specific to Nithin's supplied work. The contact recipient is fixed on the server. |
+| Accessibility | 4/4 | Semantic sections and heading order, labeled controls, visible keyboard focus rules, reduced-motion behavior, and descriptive image text. The lowest measured new-section text contrast is 5.70:1. |
+| Performance | 4/4 | The change adds no runtime dependency or animation. The production build emits 23.47 KB CSS and 88.48 KB JavaScript before compression; the CV adds a 32.76 KB static PDF. |
+| Theming | 3/4 | Experience uses the toolkit's background, row borders, spacing, type sizes, and palette. Some literal section colors remain in the stylesheet. |
+| Responsive design | 4/4 | Browser checks at 320, 393, 820, and 1440 px found no horizontal overflow or clipped role titles. The About title and body start at the same vertical position at desktop and tablet widths. |
+| Implementation integrity | 4/4 | All five role and company pairs match the supplied updated CV. The three supplied company links remain correct; the CV link initiates a PDF download. |
 | **Total** | **19/20** | **Excellent** |
 
-## Findings
+## Implementation integrity verdict
 
-- **P3 · Theme token coverage:** Some section-specific color values remain literal in `src/style.css`. They are consistent with the dark palette but could be moved into shared tokens if the site gains more pages.
+**Pass.** The content and UI remain specific to Nithin's portfolio. Experience rows reuse the toolkit's row pattern, with the role on the first line, linked company on the second, and years alongside it. The bundled detector was unavailable, so this verdict is based on source and rendered-page review.
 
-## Verified behavior
+## Executive summary
 
-- All five supplied project links are present and point to the requested URLs.
-- Desktop, tablet, and mobile captures show the full page without missing images or script errors.
-- At reduced motion, the typing line remains readable and the portrait pixel loop stops.
-- The toolkit logos rotate automatically, and the mobile menu opens and closes with Escape.
-- The contact form requires a project type, displays a recovery link on failure, and clears itself after success. The Vercel function passed mock tests for both Resend and Gmail SMTP paths.
-- `robots.txt` permits crawling. The build injects a canonical URL, social image URL, and sitemap when a production URL is supplied by Vercel or `SITE_URL`.
+- **19/20 — Excellent.** No P0, P1, or P2 findings; one P3 finding.
+- The About section's heading and body align at desktop and tablet sizes and stack cleanly on mobile.
+- Experience typography, borders, padding, and background match the toolkit section. The longest role stays on one line down to 320 px.
+- The updated CV is served locally with a PDF response and downloads as `Nithin-NS-CV.pdf`.
 
-## Deployment limit
+## Detailed finding
 
-Live email delivery requires either Gmail SMTP credentials or Resend credentials on Vercel, followed by a test submission on the deployed site. Google indexing and real-world page speed can only be confirmed after the production domain is public.
+### P3 — Section colors still use literal values
+
+- **Location:** `src/style.css`, including `.experience-section` and `.stack-section`.
+- **Category:** Theming.
+- **Impact:** A future palette change would require edits in several selectors. The current rendered colors match.
+- **Standard:** None.
+- **Recommendation:** Consolidate recurring section colors into shared design tokens if the site gains another theme or page.
+- **Suggested command:** `/impeccable polish`.
+
+## Patterns and positive findings
+
+- No new systemic issue was found. The two list sections now share the same type scale and row rhythm.
+- New text contrasts against the experience background at 5.70:1 or higher.
+- The downloadable PDF matches the supplied updated file byte for byte in the build.
+- Browser checks found no page errors at the four tested widths.
+
+## Recommended action
+
+1. **P3 — `/impeccable polish`:** Move repeated section background colors into shared tokens when changing the site's palette.
+
+The browser checks used emulated Brave viewports, not a physical phone. This manual review is not a formal WCAG certification.
