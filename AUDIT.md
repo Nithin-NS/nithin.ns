@@ -1,5 +1,7 @@
 # Impeccable UI audit — portfolio
 
+This report covers the portfolio before the project preview animations were added. The current previews were checked separately for layout, playback, single-link cards, and reduced-motion stills, but the score below has not been recalculated.
+
 This report follows the Impeccable web audit checklist after the About alignment, experience layout, and CV updates. The Impeccable launcher could not initialize its engine cache in this workspace, so the audit used its five-dimension rubric with source inspection, a production build, and browser checks in Brave. The bundled implementation detector and audit-storage command could not run.
 
 ## Audit health score

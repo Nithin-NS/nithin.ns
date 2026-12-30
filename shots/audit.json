@@ -12,7 +12,11 @@
       ],
       [
         "H2",
-        "Selected work."
+        "Professionalexperience."
+      ],
+      [
+        "H2",
+        "Personal & clientprojects."
       ],
       [
         "H2",
@@ -25,15 +29,25 @@
     ],
     "imageAltMissing": [],
     "projectLinks": [
+      "https://filekit-lime.vercel.app/",
       "https://www.cleffex.com/",
       "https://danisense.com/",
       "https://www.broadcomuae.com/",
       "https://careers.bridge-global.com/",
       "https://ekipa.co/"
     ],
-    "projectCount": 5,
+    "projectLinkCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "projectCount": 6,
     "allContentImagesWebp": true,
     "profileLinks": [
+      "http://127.0.0.1:5173/Nithin-NS-CV.pdf",
       "https://www.fiverr.com/s/YLeb54l",
       "https://www.upwork.com/freelancers/nithinn10"
     ],
@@ -59,7 +73,11 @@
       ],
       [
         "H2",
-        "Selected work."
+        "Professionalexperience."
+      ],
+      [
+        "H2",
+        "Personal & clientprojects."
       ],
       [
         "H2",
@@ -72,15 +90,25 @@
     ],
     "imageAltMissing": [],
     "projectLinks": [
+      "https://filekit-lime.vercel.app/",
       "https://www.cleffex.com/",
       "https://danisense.com/",
       "https://www.broadcomuae.com/",
       "https://careers.bridge-global.com/",
       "https://ekipa.co/"
     ],
-    "projectCount": 5,
+    "projectLinkCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "projectCount": 6,
     "allContentImagesWebp": true,
     "profileLinks": [
+      "http://127.0.0.1:5173/Nithin-NS-CV.pdf",
       "https://www.fiverr.com/s/YLeb54l",
       "https://www.upwork.com/freelancers/nithinn10"
     ],
@@ -106,7 +134,11 @@
       ],
       [
         "H2",
-        "Selected work."
+        "Professionalexperience."
+      ],
+      [
+        "H2",
+        "Personal & clientprojects."
       ],
       [
         "H2",
@@ -119,15 +151,25 @@
     ],
     "imageAltMissing": [],
     "projectLinks": [
+      "https://filekit-lime.vercel.app/",
       "https://www.cleffex.com/",
       "https://danisense.com/",
       "https://www.broadcomuae.com/",
       "https://careers.bridge-global.com/",
       "https://ekipa.co/"
     ],
-    "projectCount": 5,
+    "projectLinkCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "projectCount": 6,
     "allContentImagesWebp": true,
     "profileLinks": [
+      "http://127.0.0.1:5173/Nithin-NS-CV.pdf",
       "https://www.fiverr.com/s/YLeb54l",
       "https://www.upwork.com/freelancers/nithinn10"
     ],
@@ -153,7 +195,11 @@
       ],
       [
         "H2",
-        "Selected work."
+        "Professionalexperience."
+      ],
+      [
+        "H2",
+        "Personal & clientprojects."
       ],
       [
         "H2",
@@ -166,15 +212,25 @@
     ],
     "imageAltMissing": [],
     "projectLinks": [
+      "https://filekit-lime.vercel.app/",
       "https://www.cleffex.com/",
       "https://danisense.com/",
       "https://www.broadcomuae.com/",
       "https://careers.bridge-global.com/",
       "https://ekipa.co/"
     ],
-    "projectCount": 5,
+    "projectLinkCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "projectCount": 6,
     "allContentImagesWebp": true,
     "profileLinks": [
+      "http://127.0.0.1:5173/Nithin-NS-CV.pdf",
       "https://www.fiverr.com/s/YLeb54l",
       "https://www.upwork.com/freelancers/nithinn10"
     ],
@@ -190,7 +246,7 @@
   "pixelPulseMax": 3,
   "pixelPulseHasOffBeat": true,
   "pixelPulseActive": true,
-  "toolkitCarouselAdvanced": true,
+  "toolkitLoopMoves": true,
   "menuOpen": true,
   "escapeClosesMenu": true,
   "formError": "Please try again later. Email me directly ↗",

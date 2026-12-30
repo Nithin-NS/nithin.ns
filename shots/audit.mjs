@@ -12,7 +12,8 @@ for (const width of [320, 393, 820, 1440]) {
     overflow: document.documentElement.scrollWidth > innerWidth,
     headings: [...document.querySelectorAll('h1,h2')].map(el => [el.tagName, el.textContent.trim()]),
     imageAltMissing: [...document.images].filter(image => !image.hasAttribute('alt')).map(image => image.src),
-    projectLinks: [...document.querySelectorAll('.project-preview')].map(link => link.href),
+    projectLinks: [...document.querySelectorAll('.project-arrow')].map(link => link.href),
+    projectLinkCounts: [...document.querySelectorAll('.project-card')].map(card => card.querySelectorAll('a').length),
     projectCount: document.querySelectorAll('.project-card').length,
     allContentImagesWebp: [...document.images].every(image => image.getAttribute('src').endsWith('.webp')),
     profileLinks: [...document.querySelectorAll('.profile-links a')].map(link => link.href),
@@ -40,9 +41,9 @@ for (let sample = 0; sample < 12; sample += 1) {
 results.pixelPulseMax = Math.max(...pulseCounts)
 results.pixelPulseHasOffBeat = pulseCounts.includes(0)
 results.pixelPulseActive = pulseCounts.some(count => count > 0)
-const initialToolkits = await page.locator('.toolkit-item span').allTextContents()
-await page.waitForTimeout(2600)
-results.toolkitCarouselAdvanced = JSON.stringify(initialToolkits) !== JSON.stringify(await page.locator('.toolkit-item span').allTextContents())
+const initialToolkitPosition = await page.locator('.toolkit-track').evaluate(track => getComputedStyle(track).transform)
+await page.waitForTimeout(1200)
+results.toolkitLoopMoves = initialToolkitPosition !== await page.locator('.toolkit-track').evaluate(track => getComputedStyle(track).transform)
 await page.getByRole('button', { name: 'Open menu' }).click()
 results.menuOpen = await page.getByRole('navigation', { name: 'Mobile navigation' }).isVisible()
 await page.keyboard.press('Escape')

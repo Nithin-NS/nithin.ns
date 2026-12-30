@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { startPixelSweep } from './pixelSweep.js'
 
 const menuOpen = ref(false)
@@ -9,7 +9,6 @@ const formState = ref('')
 const form = ref({ name: '', email: '', projectType: '', message: '', website: '' })
 const pixelCanvas = ref(null)
 const portraitImage = ref(null)
-const toolkitIndex = ref(0)
 const toolkits = [
   { name: 'Vue.js', image: '/toolkits/vue.webp' },
   { name: 'Laravel', image: '/toolkits/laravel.webp' },
@@ -19,7 +18,6 @@ const toolkits = [
   { name: 'WooCommerce', image: '/toolkits/woocommerce.webp' },
   { name: 'Tailwind CSS', image: '/toolkits/tailwind.webp' },
 ]
-const visibleToolkits = computed(() => Array.from({ length: 3 }, (_, offset) => toolkits[(toolkitIndex.value + offset) % toolkits.length]))
 const projectTypes = [
   'WordPress website',
   'Custom web application',
@@ -29,16 +27,15 @@ const projectTypes = [
   'Maintenance & optimization',
   'Other',
 ]
-let toolkitTimer
 let stopPixelSweep = () => {}
 
 const projects = [
-  { title: 'FileKit', type: 'Browser-local file tools', description: 'Fast, private tools for converting and compressing files directly in the browser.', contribution: 'Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS 4', image: '/works/filekit-convert-demo.webp', alt: 'Animated preview of the FileKit browser-local file tools interface', url: 'https://filekit-lime.vercel.app/' },
-  { title: 'Cleffex', type: 'Corporate website', description: 'WordPress development and ongoing maintenance for an AI solutions company.', contribution: 'WordPress development · Maintenance', image: '/works/cleffex.webp', alt: 'Screenshot of the Cleffex website homepage', url: 'https://www.cleffex.com' },
-  { title: 'Danisense', type: 'Commerce & product experience', description: 'A product focused WooCommerce build using Elementor Pro and custom plugins.', contribution: 'WooCommerce · Elementor Pro · Custom plugins', image: '/works/danisense.webp', alt: 'Screenshot of the Danisense website homepage', url: 'https://danisense.com' },
-  { title: 'Broadcom', type: 'Business website', description: 'A responsive website for a technical solutions business in Abu Dhabi.', contribution: 'Responsive website', image: '/works/broadcom.webp', alt: 'Screenshot of the Broadcom Technical Concepts website', url: 'https://www.broadcomuae.com' },
-  { title: 'Bridge Global', type: 'Careers portal', description: 'A custom WordPress theme for a careers experience built around clear job discovery.', contribution: 'Custom WordPress theme', image: '/works/bridge-global.webp', alt: 'Screenshot of the Bridge Global careers website', url: 'https://careers.bridge-global.com' },
-  { title: 'Ekipa', type: 'Consultancy website', description: 'WordPress development for an agile and AI consultancy website.', contribution: 'WordPress development', image: '/works/ekipa.webp', alt: 'Screenshot of the Ekipa consultancy website homepage', url: 'https://ekipa.co/' },
+  { title: 'FileKit', type: 'Browser-local file tools', description: 'Fast, private tools for converting and compressing files directly in the browser.', contribution: 'Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS 4', image: '/works/filekit-convert-demo.webp', still: '/works/filekit-convert-poster.webp', alt: 'Preview of the FileKit browser-local file tools interface', url: 'https://filekit-lime.vercel.app/' },
+  { title: 'Cleffex', type: 'Corporate website', description: 'WordPress development and ongoing maintenance for an AI solutions company.', contribution: 'WordPress development · Maintenance', image: '/works/cleffex-scroll.webp', still: '/works/cleffex.webp', alt: 'Preview of the Cleffex website', url: 'https://www.cleffex.com' },
+  { title: 'Danisense', type: 'Commerce & product experience', description: 'A product focused WooCommerce build using Elementor Pro and custom plugins.', contribution: 'WooCommerce · Elementor Pro · Custom plugins', image: '/works/danisense-scroll.webp', still: '/works/danisense.webp', alt: 'Preview of the Danisense website', url: 'https://danisense.com' },
+  { title: 'Broadcom', type: 'Business website', description: 'A responsive website for a technical solutions business in Abu Dhabi.', contribution: 'Responsive website', image: '/works/broadcom-scroll.webp', still: '/works/broadcom.webp', alt: 'Preview of the Broadcom Technical Concepts website', url: 'https://www.broadcomuae.com' },
+  { title: 'Bridge Global', type: 'Careers portal', description: 'A custom WordPress theme for a careers experience built around clear job discovery.', contribution: 'Custom WordPress theme', image: '/works/bridge-global-scroll.webp', still: '/works/bridge-global.webp', alt: 'Preview of the Bridge Global careers website', url: 'https://careers.bridge-global.com' },
+  { title: 'Ekipa', type: 'Consultancy website', description: 'WordPress development for an agile and AI consultancy website.', contribution: 'WordPress development', image: '/works/ekipa-scroll.webp', still: '/works/ekipa.webp', alt: 'Preview of the Ekipa consultancy website', url: 'https://ekipa.co/' },
 ]
 
 const skillGroups = [
@@ -60,9 +57,6 @@ function closeMenu() { menuOpen.value = false }
 function onKeydown(event) { if (event.key === 'Escape') closeMenu() }
 onMounted(async () => {
   window.addEventListener('keydown', onKeydown)
-  toolkitTimer = window.setInterval(() => {
-    if (!document.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) toolkitIndex.value = (toolkitIndex.value + 1) % toolkits.length
-  }, 2400)
   const image = portraitImage.value
   if (image) {
     try { await image.decode() } catch { /* Keep the static portrait if loading fails. */ }
@@ -71,7 +65,6 @@ onMounted(async () => {
 })
 onUnmounted(() => {
   window.removeEventListener('keydown', onKeydown)
-  window.clearInterval(toolkitTimer)
   stopPixelSweep()
 })
 
@@ -124,7 +117,7 @@ async function submitForm() {
             <div class="floating-code" aria-hidden="true"><span>const developer = {</span><span>&nbsp;&nbsp;name: 'Nithin',</span><span>&nbsp;&nbsp;focus: 'the web'</span><span>}</span></div>
           </div>
         </div>
-        <div class="container hero-status"><span class="status-copy">BASED ON EXPERIENCE, BUILT FOR WHAT'S NEXT</span><div class="toolkit-carousel" aria-label="Tools I work with"><div :key="toolkitIndex" class="toolkit-items"><div v-for="tool in visibleToolkits" :key="tool.name" class="toolkit-item"><img :src="tool.image" alt="" width="96" height="96" /><span>{{ tool.name }}</span></div></div></div><span class="status-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+        <div class="container hero-status"><span class="status-copy">BASED ON EXPERIENCE, BUILT FOR WHAT'S NEXT</span><div class="toolkit-carousel" aria-label="Tools I work with"><div class="toolkit-track"><div v-for="copy in 2" :key="copy" class="toolkit-group" :aria-hidden="copy === 2"><div v-for="tool in toolkits" :key="tool.name" class="toolkit-item"><img :src="tool.image" alt="" width="96" height="96" /><span>{{ tool.name }}</span></div></div></div></div><span class="status-scroll">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
       </section>
 
       <section id="about" class="about-section section-space" aria-labelledby="about-title">
@@ -164,7 +157,20 @@ async function submitForm() {
         </div>
       </section>
 
-      <section id="work" class="work-section section-space" aria-labelledby="work-title"><div class="container"><div class="section-heading"><div><span class="section-path">~/selected work</span><h2 id="work-title">Selected work<span class="accent-mark">.</span></h2></div><p>Real projects, real websites. A selection of the work I’ve helped bring to life.</p></div><div class="project-grid"><article v-for="(project, index) in projects" :key="project.title" class="project-card"><a class="project-preview" :href="project.url" target="_blank" rel="noopener noreferrer" :aria-label="`Visit ${project.title} website (opens in a new tab)`"><div class="preview-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>preview / {{ project.title.toLowerCase() }}</span><span aria-hidden="true">↗</span></div><img :src="project.image" :alt="project.alt" width="1200" height="900" loading="lazy" decoding="async" /><span class="project-visit" aria-hidden="true">↗</span></a><div class="project-info"><div class="project-heading"><div><span class="project-index">{{ String(index + 1).padStart(2, '0') }} / {{ project.type }}</span><h3>{{ project.title }}</h3></div><a :href="project.url" target="_blank" rel="noopener noreferrer" :aria-label="`Visit ${project.title} website (opens in a new tab)`" class="project-arrow">↗</a></div><p>{{ project.description }}</p><div class="project-contribution">{{ project.contribution }}</div></div></article></div></div></section>
+      <section id="work" class="work-section section-space" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section-heading"><div><span class="section-path">~/projects</span><h2 id="work-title">Personal &amp; client<br /><em>projects.</em></h2></div><p>FileKit is a personal open-source project; the others are client websites I’ve helped build.</p></div>
+          <div class="project-grid">
+            <article v-for="(project, index) in projects" :key="project.title" class="project-card">
+              <div class="project-preview">
+                <div class="preview-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>preview / {{ project.title.toLowerCase() }}</span></div>
+                <picture><source media="(prefers-reduced-motion: reduce)" :srcset="project.still" type="image/webp" /><img :src="project.image" :alt="project.alt" width="1200" height="900" loading="lazy" decoding="async" /></picture>
+              </div>
+              <div class="project-info"><div class="project-heading"><div><span class="project-index">{{ String(index + 1).padStart(2, '0') }} / {{ project.type }}</span><h3>{{ project.title }}</h3></div><a :href="project.url" target="_blank" rel="noopener noreferrer" :aria-label="`Visit ${project.title} website (opens in a new tab)`" class="project-arrow">↗</a></div><p>{{ project.description }}</p><div class="project-contribution">{{ project.contribution }}</div></div>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section id="stack" class="stack-section section-space" aria-labelledby="stack-title"><div class="container stack-layout"><div class="stack-copy"><span class="section-path">~/toolkit</span><h2 id="stack-title">The tools behind<br /><em>the work.</em></h2><p>Flexible across the stack, with deep experience in custom WordPress development and modern web applications.</p><div class="stack-command"><span class="prompt-sign">$</span> skills --list<span class="command-caret" aria-hidden="true">_</span></div></div><div class="stack-list"><div v-for="(group, index) in skillGroups" :key="group.name" class="stack-row"><span class="stack-number">{{ String(index + 1).padStart(2, '0') }}</span><div><h3>{{ group.name }}</h3><p>{{ group.items }}</p></div><span class="stack-plus" aria-hidden="true">+</span></div></div></div></section>
 
