@@ -50,4 +50,4 @@ The admin email uses the visitor's address as its reply-to address. The visitor 
 
 All published content images and toolkit logos are local WebP files. The browser and Google Search favicon is a small ICO because Google's favicon support does not list WebP. JetBrains Mono and Manrope are self-hosted WOFF2 fonts. The Vite build minifies CSS and JavaScript and scans only `src/App.vue` for Tailwind classes.
 
-The five projects use screenshots from `screanshots/` and links and contribution descriptions supplied for Cleffex, Danisense, Broadcom, Bridge Global, and Ekipa.
+The six projects include FileKit's animated WebP demo and screenshots and links supplied for Cleffex, Danisense, Broadcom, Bridge Global, and Ekipa.

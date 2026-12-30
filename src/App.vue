@@ -33,6 +33,7 @@ let toolkitTimer
 let stopPixelSweep = () => {}
 
 const projects = [
+  { title: 'FileKit', type: 'Browser-local file tools', description: 'Fast, private tools for converting and compressing files directly in the browser.', contribution: 'Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS 4', image: '/works/filekit-convert-demo.webp', alt: 'Animated preview of the FileKit browser-local file tools interface', url: 'https://filekit-lime.vercel.app/' },
   { title: 'Cleffex', type: 'Corporate website', description: 'WordPress development and ongoing maintenance for an AI solutions company.', contribution: 'WordPress development · Maintenance', image: '/works/cleffex.webp', alt: 'Screenshot of the Cleffex website homepage', url: 'https://www.cleffex.com' },
   { title: 'Danisense', type: 'Commerce & product experience', description: 'A product focused WooCommerce build using Elementor Pro and custom plugins.', contribution: 'WooCommerce · Elementor Pro · Custom plugins', image: '/works/danisense.webp', alt: 'Screenshot of the Danisense website homepage', url: 'https://danisense.com' },
   { title: 'Broadcom', type: 'Business website', description: 'A responsive website for a technical solutions business in Abu Dhabi.', contribution: 'Responsive website', image: '/works/broadcom.webp', alt: 'Screenshot of the Broadcom Technical Concepts website', url: 'https://www.broadcomuae.com' },
