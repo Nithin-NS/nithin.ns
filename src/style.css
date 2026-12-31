@@ -55,7 +55,7 @@ h1, h2, h3, p { margin: 0; }
 .command-caret { color: var(--cyan); animation: blink 1s steps(1,end) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-.site-header { position: relative; z-index: 20; background: var(--bg); }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); }
 .header-inner { height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 28px; border-bottom: 1px solid var(--line); }
 .brand, .footer-brand { font: 600 17px/1 var(--mono); letter-spacing: -.04em; white-space: nowrap; }
 .brand { display: inline-flex; align-items: center; gap: 12px; }

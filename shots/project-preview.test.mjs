@@ -26,6 +26,9 @@ try {
       await image.evaluate(element => element.decode())
       assert.equal(await image.evaluate(element => element.naturalWidth), 640)
     }
+    await page.evaluate(() => window.scrollTo({ top: 1200, behavior: 'instant' }))
+    assert.equal(await page.locator('.site-header').evaluate(element => getComputedStyle(element).position), 'sticky')
+    assert.equal(await page.locator('.site-header').evaluate(element => Math.round(element.getBoundingClientRect().top)), 0)
 
     if (width === 1440) {
       for (const card of await page.locator('.project-card').all()) {
@@ -37,6 +40,8 @@ try {
         assert.equal(await page.locator('.project-preview video').count(), 0)
       }
       assert.equal(videoRequests.length, 6)
+      assert.ok(videoRequests.some(request => request.endsWith('/works/cleffex/Cleffex-Matched-Gradient.mp4')))
+      assert.ok(videoRequests.some(request => request.endsWith('/works/danisense/Danisense-Updated-Margins.mp4')))
     }
     await page.close()
   }
