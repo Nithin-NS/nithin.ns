@@ -50,4 +50,4 @@ The admin email uses the visitor's address as its reply-to address. The visitor 
 
 All published content images and toolkit logos are local WebP files. The browser and Google Search favicon is a small ICO because Google's favicon support does not list WebP. JetBrains Mono and Manrope are self-hosted WOFF2 fonts. The Vite build minifies CSS and JavaScript and scans only `src/App.vue` for Tailwind classes.
 
-The six projects use animated WebP previews, with still WebP images for reduced-motion visitors. FileKit is a personal open-source project; the other five previews scroll through supplied full-page screenshots.
+The six project cards show 640 × 480 WebP images. On hover, a muted MP4 walkthrough fades in once playback starts; videos are added only on hover and are disabled for reduced-motion visitors. The six optimized videos total under 2 MB. Original videos are preserved locally in the ignored `works_original/project-videos` folder.

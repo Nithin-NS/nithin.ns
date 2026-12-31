@@ -9,6 +9,8 @@ const formState = ref('')
 const form = ref({ name: '', email: '', projectType: '', message: '', website: '' })
 const pixelCanvas = ref(null)
 const portraitImage = ref(null)
+const activeProject = ref(null)
+const readyProject = ref(null)
 const toolkits = [
   { name: 'Vue.js', image: '/toolkits/vue.webp' },
   { name: 'Laravel', image: '/toolkits/laravel.webp' },
@@ -30,13 +32,24 @@ const projectTypes = [
 let stopPixelSweep = () => {}
 
 const projects = [
-  { title: 'FileKit', type: 'Browser-local file tools', description: 'Fast, private tools for converting and compressing files directly in the browser.', contribution: 'Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS 4', image: '/works/filekit-convert-demo.webp', still: '/works/filekit-convert-poster.webp', alt: 'Preview of the FileKit browser-local file tools interface', url: 'https://filekit-lime.vercel.app/' },
-  { title: 'Cleffex', type: 'Corporate website', description: 'WordPress development and ongoing maintenance for an AI solutions company.', contribution: 'WordPress development · Maintenance', image: '/works/cleffex-scroll.webp', still: '/works/cleffex.webp', alt: 'Preview of the Cleffex website', url: 'https://www.cleffex.com' },
-  { title: 'Danisense', type: 'Commerce & product experience', description: 'A product focused WooCommerce build using Elementor Pro and custom plugins.', contribution: 'WooCommerce · Elementor Pro · Custom plugins', image: '/works/danisense-scroll.webp', still: '/works/danisense.webp', alt: 'Preview of the Danisense website', url: 'https://danisense.com' },
-  { title: 'Broadcom', type: 'Business website', description: 'A responsive website for a technical solutions business in Abu Dhabi.', contribution: 'Responsive website', image: '/works/broadcom-scroll.webp', still: '/works/broadcom.webp', alt: 'Preview of the Broadcom Technical Concepts website', url: 'https://www.broadcomuae.com' },
-  { title: 'Bridge Global', type: 'Careers portal', description: 'A custom WordPress theme for a careers experience built around clear job discovery.', contribution: 'Custom WordPress theme', image: '/works/bridge-global-scroll.webp', still: '/works/bridge-global.webp', alt: 'Preview of the Bridge Global careers website', url: 'https://careers.bridge-global.com' },
-  { title: 'Ekipa', type: 'Consultancy website', description: 'WordPress development for an agile and AI consultancy website.', contribution: 'WordPress development', image: '/works/ekipa-scroll.webp', still: '/works/ekipa.webp', alt: 'Preview of the Ekipa consultancy website', url: 'https://ekipa.co/' },
+  { title: 'FileKit', type: 'Browser-local file tools', description: 'Fast, private tools for converting and compressing files directly in the browser.', contribution: 'Nuxt 4 · Vue 3 · TypeScript · Tailwind CSS 4', image: '/works/filekit/FileKit-Showcase.webp', video: '/works/filekit/FileKit-Matched-Gradient.mp4', alt: 'Preview of the FileKit browser-local file tools interface', url: 'https://filekit-lime.vercel.app/' },
+  { title: 'Cleffex', type: 'Corporate website', description: 'WordPress development and ongoing maintenance for an AI solutions company.', contribution: 'WordPress development · Maintenance', image: '/works/cleffex/Cleffex-Showcase.webp', video: '/works/cleffex/Cleffex-Walkthrough.mp4', alt: 'Preview of the Cleffex website', url: 'https://www.cleffex.com' },
+  { title: 'Danisense', type: 'Commerce & product experience', description: 'A product focused WooCommerce build using Elementor Pro and custom plugins.', contribution: 'WooCommerce · Elementor Pro · Custom plugins', image: '/works/danisense/Danisense-Showcase.webp', video: '/works/danisense/Danisense-Matched-Gradient.mp4', alt: 'Preview of the Danisense website', url: 'https://danisense.com' },
+  { title: 'Broadcom', type: 'Business website', description: 'A responsive website for a technical solutions business in Abu Dhabi.', contribution: 'Responsive website', image: '/works/broadcome/Broadcom-UAE-Clean-Showcase.webp', video: '/works/broadcome/Broadcom-UAE-Clean-Walkthrough.mp4', alt: 'Preview of the Broadcom Technical Concepts website', url: 'https://www.broadcomuae.com' },
+  { title: 'Bridge Global', type: 'Careers portal', description: 'A custom WordPress theme for a careers experience built around clear job discovery.', contribution: 'Custom WordPress theme', image: '/works/bridge-careers/Bridge-Careers-Showcase.webp', video: '/works/bridge-careers/Bridge-Careers-Zoom-Walkthrough.mp4', alt: 'Preview of the Bridge Global careers website', url: 'https://careers.bridge-global.com' },
+  { title: 'Ekipa', type: 'Consultancy website', description: 'WordPress development for an agile and AI consultancy website.', contribution: 'WordPress development', image: '/works/ekipa/Ekipa-Showcase.webp', video: '/works/ekipa/Ekipa-Zoom-Walkthrough.mp4', alt: 'Preview of the Ekipa consultancy website', url: 'https://ekipa.co/' },
 ]
+
+function showProjectVideo(title) {
+  if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return
+  readyProject.value = null
+  activeProject.value = title
+}
+
+function hideProjectVideo() {
+  activeProject.value = null
+  readyProject.value = null
+}
 
 const skillGroups = [
   { name: 'Frontend', items: 'Vue.js / Nuxt.js / Tailwind CSS' },
@@ -159,12 +172,12 @@ async function submitForm() {
 
       <section id="work" class="work-section section-space" aria-labelledby="work-title">
         <div class="container">
-          <div class="section-heading"><div><span class="section-path">~/projects</span><h2 id="work-title">Personal &amp; client<br /><em>projects.</em></h2></div><p>FileKit is a personal open-source project; the others are client websites I’ve helped build.</p></div>
+          <div class="section-heading"><div><span class="section-path">~/projects</span><h2 id="work-title">Personal &amp; client<br /><em>projects.</em></h2></div><p>A selection of websites and applications I’ve developed and supported.</p></div>
           <div class="project-grid">
-            <article v-for="(project, index) in projects" :key="project.title" class="project-card">
+            <article v-for="(project, index) in projects" :key="project.title" class="project-card" @mouseenter="showProjectVideo(project.title)" @mouseleave="hideProjectVideo">
               <div class="project-preview">
-                <div class="preview-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>preview / {{ project.title.toLowerCase() }}</span></div>
-                <picture><source media="(prefers-reduced-motion: reduce)" :srcset="project.still" type="image/webp" /><img :src="project.image" :alt="project.alt" width="1200" height="900" loading="lazy" decoding="async" /></picture>
+                <img :src="project.image" :alt="project.alt" width="640" height="480" loading="lazy" decoding="async" />
+                <video v-if="activeProject === project.title" :src="project.video" :class="{ 'is-ready': readyProject === project.title }" autoplay muted loop playsinline preload="none" aria-hidden="true" @playing="readyProject = project.title"></video>
               </div>
               <div class="project-info"><div class="project-heading"><div><span class="project-index">{{ String(index + 1).padStart(2, '0') }} / {{ project.type }}</span><h3>{{ project.title }}</h3></div><a :href="project.url" target="_blank" rel="noopener noreferrer" :aria-label="`Visit ${project.title} website (opens in a new tab)`" class="project-arrow">↗</a></div><p>{{ project.description }}</p><div class="project-contribution">{{ project.contribution }}</div></div>
             </article>
